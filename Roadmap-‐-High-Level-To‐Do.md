@@ -11,4 +11,9 @@
 		* e.g. context handling may involve a message payload needing a way to send back an add-to-context-signal through a button.
 	* Implementation: When payloads are created by this `Element`, it augments the Payload in a way that keeps the contractual interface with other Elements, but with additional features
 	* Problem: if the consuming/receiving `Element` isn't directly linked to the augmenting `Element`, then that `Payload` may be further augmented, breaking the functionality 
-	*  Solution: connect the augmenting `Element` to the `Element` meant to consume the augmented Payload, and pass the augmentation method(factory?) 
+	*  Solution: connect the augmenting `Element` to the `Element` meant to consume the augmented Payload, and pass the augmentation method(factory?)
+* [ ] Payload(et al) Referencing fix when starting up the server and loading state - unpickled objects lack the same references, lead to redundancy and other side effects
+	* Need to integrate a reference resolver to fix it. Use IDs and rereference - (injected at a component level?)
+* [ ] Use different views for the same `Payload` among different `Elements`.
+	* One solution would be to create a new Payload and pass custom CSS to the views
+	* Alternatively, Elements can be created to handle multiple views which are driven by the same model. When the model changes, all of the views change as well.
