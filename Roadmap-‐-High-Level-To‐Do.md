@@ -16,4 +16,4 @@
 	* Need to integrate a reference resolver to fix it. Use IDs and rereference - (injected at a component level?)
 * [ ] Use different views for the same `Payload` among different `Elements`.
 	* One solution would be to create a new Payload and pass custom CSS to the views
-	* Alternatively, Elements can be created to handle multiple views which are driven by the same model. When the model changes, all of the views change as well.
+	* **Alternatively, `Payloads` can be created to handle multiple views which are driven by the same model. When the model changes, all of the views change as well. The containing element determines the styling of the Payload within it, so it'll have its own set of views associated with it. (Dict of dicts| {Element: {view_name: view()}} )**
